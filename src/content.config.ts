@@ -15,6 +15,19 @@ const blog = defineCollection({
       date: z.coerce.date(),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      // Leave out for team posts.
+      authors: z
+        .array(
+          z
+            .object({
+              name: z.string(),
+              guest: z.boolean().default(false),
+              affiliation: z.string().optional(),
+            })
+            .strict(),
+        )
+        .min(1)
+        .optional(),
     }),
 });
 

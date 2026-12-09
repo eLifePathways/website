@@ -1,0 +1,23 @@
+---
+interface Props {
+  authors: { name: string; guest: boolean; affiliation?: string }[];
+}
+
+const { authors } = Astro.props;
+
+const credits = authors.map(({ name, guest, affiliation }) => {
+  const note = [guest && "guest author", affiliation].filter(Boolean);
+  return note.length ? `${name} (${note.join(", ")})` : name;
+});
+---
+
+<p class="byline">
+  By {new Intl.ListFormat("en-GB", { type: "conjunction" }).format(credits)}
+</p>
+
+<style>
+  .byline {
+    --flow-space: var(--space-xs);
+    font-size: var(--font-size-sm);
+  }
+</style>
