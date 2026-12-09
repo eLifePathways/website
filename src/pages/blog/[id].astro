@@ -8,6 +8,7 @@ import Footer from "../../components/Footer.astro";
 import MobileNav from "../../components/MobileNav.astro";
 import PageHead from "../../components/PageHead.astro";
 import PageHero from "../../components/PageHero.astro";
+import Byline from "../../components/blog/Byline.astro";
 import MetaTags from "../../components/blog/MetaTags.astro";
 import { formatDate } from "../../components/formatDate";
 
@@ -96,6 +97,7 @@ const jsonLd = {
           >
             {formatDate(post.data.date)}
           </time>
+          {post.data.authors && <Byline authors={post.data.authors} />}
           <Content />
         </div>
       </ContentSection>
